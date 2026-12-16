@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Math 800 // Dark Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-badge">SAT 800</span>
+            <div>
+                <div class="brand-title">MATH COMMAND CENTER</div>
+                <div class="brand-sub">Digital SAT Prep & Desmos Lab</div>
+            </div>
+        </div>
+
+        <nav class="nav-pills">
+            <button class="pill active" data-tab="topics" onclick="switchTab('topics', this)">Mavzular</button>
+            <button class="pill" data-tab="review" onclick="switchTab('review', this)">Mavzu Takrorlash</button>
+            <button class="pill" data-tab="vocab" onclick="switchTab('vocab', this)">Inglizcha Lug'at</button>
+            <button class="pill" data-tab="exam" onclick="switchTab('exam', this)">Real Imtihon</button>
+            <button class="pill" data-tab="desmos" onclick="switchTab('desmos', this)">Desmos Lab</button>
+        </nav>
+
+        <button class="desmos-toggle" id="toggle-calc-btn" onclick="toggleCalculator()">
+            <span>🧮</span> Desmos Kalkulyator
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- 1. MAVZULAR -->
+        <section id="topics" class="panel active">
+            <div class="hero-box">
+                <div>
+                    <span class="tag">FULL SYLLABUS</span>
+                    <h1>SAT Math 800 uchun barcha mavzular</h1>
+                    <p>800 ball olish uchun faqat formulani yodlash yetarli emas — har bir mavzuning qaysi tipdagi savolda kelishini va qanday tez yechilishini bilish kerak.</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <div class="stat-num" id="stat-topics-count">0</div>
+                        <div class="stat-label">Asosiy blok</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="stat-questions-count">0</div>
+                        <div class="stat-label">Mashq savoli</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="topics-list"></div>
+        </section>
+
+        <!-- 2. MAVZU BO'YICHA TAKRORLASH VA MISOLLAR -->
+        <section id="review" class="panel">
+            <div class="section-head">
+                <div>
+                    <span class="tag">TOPIC DRILL & RECALL</span>
+                    <h1>Mavzu bo‘yicha takrorlash va ko‘proq misollar</h1>
+                    <p>Bir mavzuni tanlang, avval qisqa eslatma va misolni ko‘ring, keyin shu mavzudagi savollarni yechib ko‘ring.</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <label for="review-topic-select">Mavzu:</label>
+                <select id="review-topic-select" onchange="renderTopicReview()"></select>
+                <button class="btn ghost-btn" onclick="resetCurrentTopicDrill()">Javoblarni tozalash</button>
+            </div>
+
+            <div id="topic-cheat-sheet" class="glass-card cheat-box"></div>
+            <div id="topic-examples-box" class="examples-stack"></div>
+            <h2 class="sub-heading">Shu mavzu bo‘yicha testlar</h2>
+            <div id="topic-drills-box" class="questions-stack"></div>
+        </section>
+
+        <!-- 3. INGLIZCHA LUG'AT -->
+        <section id="vocab" class="panel">
+            <div class="section-head">
+                <div>
+                    <span class="tag">MATH TERMINOLOGY</span>
+                    <h1>SAT Matematik Inglizcha So‘zlar</h1>
+                    <p>Savol shartidagi bitta so‘z javobni butunlay o‘zgartirishi mumkin (masalan: <em>at least</em>, <em>perpendicular</em>, <em>remainder</em>, <em>solution</em>).</p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" id="vocab-search" class="search-input" placeholder="Inglizcha yoki o‘zbekcha so‘z yozib qidiring..." oninput="renderVocab()">
+                <select id="vocab-category-select" onchange="renderVocab()">
+                    <option value="all">Barcha bo‘limlar</option>
+                    <option value="Algebra">Algebra</option>
+                    <option value="Advanced Math">Advanced Math</option>
+                    <option value="Data & Stats">Data & Stats</option>
+                    <option value="Geometry & Trig">Geometry & Trig</option>
+                    <option value="Word Problem Clues">Word Problem Clues</option>
+                </select>
+            </div>
+
+            <div class="vocab-grid" id="vocab-list"></div>
+        </section>
+
+        <!-- 4. REAL IMTIHON -->
+        <section id="exam" class="panel">
+            <div id="exam-start-card" class="glass-card exam-hero">
+                <span class="tag">SIMULATED TEST</span>
+                <h1>Real SAT Math Imtihon Rejimi</h1>
+                <p>Vaqt cheklangan, savollar orasida o‘tish mumkin, javoblarni belgilab, oxirida to‘g‘ri/noto‘g‘ri javoblar va batafsil tahlilni olasiz. Yon tomondan <strong>Desmos Kalkulyator</strong>ni ochib ishlating.</p>
+
+                <div class="exam-meta">
+                    <div class="meta-item"><strong>Vaqt:</strong> 20 daqiqa</div>
+                    <div class="meta-item"><strong>Savollar:</strong> <span id="exam-q-total">12</span> ta aralash savol</div>
+                    <div class="meta-item"><strong>Kalkulyator:</strong> Ruxsat etilgan (Desmos)</div>
+                </div>
+
+                <button class="btn primary-btn" onclick="startRealExam()">Imtihonni boshlash</button>
+            </div>
+
+            <div id="exam-active-box" style="display: none;">
+                <div class="exam-topbar glass-card">
+                    <div id="exam-progress-text">Savol 1 / 12</div>
+                    <div class="exam-timer" id="exam-timer">20:00</div>
+                    <button class="btn danger-btn" onclick="finishRealExam()">Imtihonni yakunlash</button>
+                </div>
+
+                <div class="q-navigator" id="exam-q-nav"></div>
+
+                <div class="glass-card" id="exam-question-card"></div>
+
+                <div class="exam-actions">
+                    <button class="btn ghost-btn" id="exam-prev-btn" onclick="moveExamQuestion(-1)">← Oldingi</button>
+                    <button class="btn primary-btn" id="exam-next-btn" onclick="moveExamQuestion(1)">Keyingi →</button>
+                </div>
+            </div>
+
+            <div id="exam-result-box" class="glass-card" style="display: none;"></div>
+        </section>
+
+        <!-- 5. DESMOS LAB -->
+        <section id="desmos" class="panel">
+            <div class="section-head">
+                <div>
+                    <span class="tag">DESMOS STRATEGY</span>
+                    <h1>Desmos’ni real imtihondagi kabi ishlatish</h1>
+                    <p>Quyidagi real SAT usullarini ko‘ring — <strong>"Grafikka yuklash"</strong> tugmasini bossangiz, formula kalkulyatorga avtomatik tushadi va siz uni ko‘rib, o‘zgartirib sinab ko‘ra olasiz.</p>
+                </div>
+                <button class="btn primary-btn" onclick="openCalculator()">Kalkulyator oynasini ochish</button>
+            </div>
+
+            <div class="desmos-lab-grid">
+                <div class="desmos-tips-col" id="desmos-scenarios"></div>
+                <div class="glass-card desmos-inline-wrap">
+                    <div class="inline-calc-header">
+                        <span>Jonli Desmos Ishchi Maydoni</span>
+                        <button class="btn ghost-btn small-btn" onclick="clearDesmos()">Tozalash</button>
+                    </div>
+                    <div id="desmos-inline-container" class="desmos-box"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SUZUVCHI DESMOS OYNASI (Boshqa tablarda ham ishlatish uchun) -->
+    <div id="floating-calc-modal" class="floating-calc" style="display: none;">
+        <div class="floating-calc-head">
+            <span>🧮 Desmos Graphing Calculator</span>
+            <div class="floating-head-btns">
+                <button onclick="clearDesmos()" title="Tozalash">↺</button>
+                <button onclick="toggleCalculator()" title="Yopish">✕</button>
+            </div>
+        </div>
+        <div id="desmos-floating-container" class="floating-desmos-box"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
